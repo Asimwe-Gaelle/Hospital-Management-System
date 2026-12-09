@@ -1,5 +1,5 @@
 
-package com.hospital.hospital_management.security;
+package com.hospital.hospital_management.service;
 
 import com.hospital.hospital_management.entity.User;
 import com.hospital.hospital_management.repository.UserRepository;

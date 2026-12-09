@@ -4,6 +4,7 @@ package com.hospital.hospital_management.config;
 import com.hospital.hospital_management.security.JwtAuthenticationFilter;
 
 import com.hospital.hospital_management.service.CustomOAuth2Service;
+import com.hospital.hospital_management.service.OAuth2SuccessHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -40,7 +41,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            CustomOAuth2Service customOAuth2Service) throws Exception {
+            CustomOAuth2Service customOAuth2Service, OAuth2SuccessHandler oAuth2SuccessHandler) throws Exception {
 
         http
                 .csrf(csrf -> csrf.disable())
@@ -71,6 +72,7 @@ public class SecurityConfig {
                         .userInfoEndpoint(userInfo -> userInfo
                                 .oidcUserService(customOAuth2Service)
                         )
+                        .successHandler(oAuth2SuccessHandler)
                 )
 
                 .addFilterBefore(

@@ -1,5 +1,6 @@
 package com.hospital.hospital_management.security;
 
+import com.hospital.hospital_management.service.CustomUserDetailsService;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
